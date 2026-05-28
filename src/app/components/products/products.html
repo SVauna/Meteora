@@ -1,0 +1,29 @@
+<section class="products-section" id="produtos">
+  <div class="container">
+    <h2 class="section-title">Produtos que est&atilde;o bombando!</h2>
+    <div class="products-grid">
+      @for (product of products; track product.name) {
+        <article class="product-card">
+          @if (product.badge) {
+            <span class="product-badge">{{ product.badge }}</span>
+          }
+          <div class="product-img-wrapper">
+            <picture>
+              <source media="(min-width: 1200px)" [srcset]="product.desktop">
+              <source media="(min-width: 768px)"  [srcset]="product.tablet">
+              <img [src]="product.mobile" [alt]="product.alt" class="product-img" loading="lazy">
+            </picture>
+          </div>
+          <div class="product-body">
+            <h5 class="product-title">{{ product.name }}</h5>
+            <p class="product-description">{{ product.description }}</p>
+            <p class="product-price">{{ product.price }}</p>
+            <a href="#" class="btn-primary-custom">
+              <i class="bi bi-eye me-1"></i>Ver mais
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

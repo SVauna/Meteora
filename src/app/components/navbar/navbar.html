@@ -1,0 +1,35 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    <a href="#" class="brand">
+      <img src="meteora-assets-main/assets/logo-meteora.png" alt="Meteora" class="brand-logo">
+    </a>
+
+    <div class="nav-menu" [class.open]="mobileMenuOpen">
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active">Home</a></li>
+        <li><a href="#" class="nav-link">Lojas</a></li>
+        <li><a href="#" class="nav-link">Novidades</a></li>
+        <li><a href="#" class="nav-link">Promo&ccedil;&otilde;es</a></li>
+      </ul>
+      <form class="search-form" (submit)="onSearch($event)">
+        <div class="search-wrapper">
+          <i class="bi bi-search search-icon"></i>
+          <input
+            type="search"
+            placeholder="Buscar produto..."
+            class="search-input"
+            [(ngModel)]="searchQuery"
+            name="search"
+          >
+          <button type="submit" class="search-btn">Buscar</button>
+        </div>
+      </form>
+    </div>
+
+    <button class="hamburger" [class.active]="mobileMenuOpen" (click)="toggleMenu()" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>

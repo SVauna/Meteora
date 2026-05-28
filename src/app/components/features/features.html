@@ -1,0 +1,18 @@
+<section class="features-section" id="facilidades">
+  <div class="container">
+    <h2 class="features-title">Conhe&ccedil;a todas as nossas facilidades</h2>
+    <div class="features-list">
+      @for (feat of features; track feat.title) {
+        <div class="feature-item">
+          <div class="feature-icon-wrap">
+            <i [class]="'bi ' + feat.icon"></i>
+          </div>
+          <div>
+            <div class="feature-title">{{ feat.title }}</div>
+            <div class="feature-description">{{ feat.desc }}</div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

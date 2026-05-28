@@ -1,0 +1,21 @@
+<section class="categories-section" id="categorias">
+  <div class="container">
+    <h2 class="section-title">Busque por categoria</h2>
+    <div class="categories-grid">
+      @for (cat of categories; track cat.name) {
+        <a href="#" class="category-card">
+          <div class="card-img-wrapper">
+            <picture>
+              <source media="(min-width: 1200px)" [srcset]="cat.desktop">
+              <source media="(min-width: 768px)"  [srcset]="cat.tablet">
+              <img [src]="cat.mobile" [alt]="cat.alt" class="card-img" loading="lazy">
+            </picture>
+          </div>
+          <div class="card-footer">
+            <span class="card-name">{{ cat.name }}</span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

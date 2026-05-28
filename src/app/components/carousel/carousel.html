@@ -1,0 +1,39 @@
+<section class="hero-carousel">
+  <div class="carousel-track" [style.transform]="'translateX(-' + currentSlide * 100 + '%)'">
+    @for (slide of slides; track slide.desktop; let i = $index) {
+      <div class="carousel-slide" [class.active]="currentSlide === i">
+        <picture>
+          <source media="(min-width: 1200px)" [srcset]="slide.desktop">
+          <source media="(min-width: 768px)"  [srcset]="slide.tablet">
+          <img [src]="slide.mobile" [alt]="slide.alt" class="slide-img">
+        </picture>
+        @if (slide.title) {
+          <div class="slide-caption">
+            <div class="caption-inner">
+              <h5 class="caption-title">{{ slide.title }}</h5>
+              <p class="caption-subtitle">{{ slide.subtitle }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <button class="carousel-btn prev" (click)="prevSlide()" aria-label="Slide anterior">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+  <button class="carousel-btn next" (click)="nextSlide()" aria-label="Pr&oacute;ximo slide">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <div class="carousel-indicators">
+    @for (slide of slides; track slide.desktop; let i = $index) {
+      <button
+        class="indicator"
+        [class.active]="currentSlide === i"
+        (click)="goToSlide(i)"
+        [attr.aria-label]="'Slide ' + (i + 1)"
+      ></button>
+    }
+  </div>
+</section>
